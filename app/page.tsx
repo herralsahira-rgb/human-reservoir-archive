@@ -1,5 +1,11 @@
-import { BootSequence } from '@/components/boot-sequence'
+import { BootSequence } from "@/components/boot-sequence"
+import HumanReservoirWorld from "@/components/HumanReservoirWorld"
 
 export default function HomePage() {
-  return <BootSequence />
+  return (
+    <>
+      <HumanReservoirWorld />
+      <BootSequence />
+    </>
+  )
 }
