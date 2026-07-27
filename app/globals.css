@@ -1,0 +1,309 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+/* archive-core theme v2 */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-mono-archive), ui-monospace, monospace;
+  --font-mono: var(--font-mono-archive), ui-monospace, monospace;
+  --font-heading: var(--font-mono-archive), ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* archive-specific tokens */
+  --color-terminal: var(--terminal);
+  --color-warning: var(--warning);
+  --color-ash: var(--ash);
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+}
+
+:root {
+  color-scheme: dark;
+  /* near-black */
+  --background: oklch(0.11 0.004 285);
+  /* ash grey body text */
+  --foreground: oklch(0.7 0.005 285);
+  --ash: oklch(0.7 0.005 285);
+
+  --card: oklch(0.14 0.004 285);
+  --card-foreground: oklch(0.74 0.005 285);
+
+  --popover: oklch(0.13 0.004 285);
+  --popover-foreground: oklch(0.78 0.005 285);
+
+  /* terminal white */
+  --terminal: oklch(0.96 0 0);
+  --primary: oklch(0.96 0 0);
+  --primary-foreground: oklch(0.12 0 0);
+
+  --secondary: oklch(0.18 0.004 285);
+  --secondary-foreground: oklch(0.8 0.005 285);
+
+  --muted: oklch(0.16 0.004 285);
+  --muted-foreground: oklch(0.5 0.005 285);
+
+  --accent: oklch(0.2 0.004 285);
+  --accent-foreground: oklch(0.92 0 0);
+
+  /* dark red warning */
+  --warning: oklch(0.5 0.19 25);
+  --destructive: oklch(0.5 0.19 25);
+  --destructive-foreground: oklch(0.96 0 0);
+
+  --border: oklch(0.26 0.004 285);
+  --input: oklch(0.22 0.004 285);
+  --ring: oklch(0.5 0.005 285);
+
+  --radius: 0px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-mono;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    letter-spacing: 0.02em;
+  }
+  ::selection {
+    background: var(--warning);
+    color: var(--terminal);
+  }
+  /* thin archival scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+  }
+}
+
+/* ---------- SCANLINES ---------- */
+.scanlines::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    oklch(0 0 0 / 0.28) 3px,
+    oklch(0 0 0 / 0.28) 3px
+  );
+  background-size: 100% 4px;
+  mix-blend-mode: multiply;
+  opacity: 0.6;
+}
+
+/* moving scan beam */
+.scanbeam::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 61;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    oklch(0.96 0 0 / 0.04) 50%,
+    transparent 100%
+  );
+  height: 28%;
+  animation: scanmove 7s linear infinite;
+}
+
+@keyframes scanmove {
+  0% {
+    transform: translateY(-120%);
+  }
+  100% {
+    transform: translateY(460%);
+  }
+}
+
+/* ---------- NOISE / DUST ---------- */
+.noise::before {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  z-index: 59;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: noiseShift 0.6s steps(3) infinite;
+}
+
+@keyframes noiseShift {
+  0% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(-4%, 2%);
+  }
+  66% {
+    transform: translate(3%, -3%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* ---------- FLICKER ---------- */
+.flicker {
+  animation: flicker 4s infinite steps(1);
+}
+@keyframes flicker {
+  0%,
+  19%,
+  21%,
+  23%,
+  80%,
+  83%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  22%,
+  82% {
+    opacity: 0.74;
+  }
+}
+
+/* ---------- GLITCH TEXT ---------- */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+.glitch:hover::before,
+.glitch[data-active='true']::before {
+  opacity: 0.9;
+  color: var(--warning);
+  animation: glitchTop 0.4s steps(2) infinite;
+}
+.glitch:hover::after,
+.glitch[data-active='true']::after {
+  opacity: 0.9;
+  color: var(--terminal);
+  animation: glitchBottom 0.4s steps(2) infinite;
+}
+@keyframes glitchTop {
+  0% {
+    clip-path: inset(0 0 60% 0);
+    transform: translate(-2px, -1px);
+  }
+  50% {
+    clip-path: inset(0 0 55% 0);
+    transform: translate(2px, 1px);
+  }
+  100% {
+    clip-path: inset(0 0 62% 0);
+    transform: translate(-1px, 0);
+  }
+}
+@keyframes glitchBottom {
+  0% {
+    clip-path: inset(60% 0 0 0);
+    transform: translate(2px, 1px);
+  }
+  50% {
+    clip-path: inset(55% 0 0 0);
+    transform: translate(-2px, -1px);
+  }
+  100% {
+    clip-path: inset(62% 0 0 0);
+    transform: translate(1px, 0);
+  }
+}
+
+/* ---------- FADE IN ---------- */
+.fade-in {
+  animation: fadeIn 0.8s ease-out both;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* blinking cursor */
+.cursor-blink::after {
+  content: '_';
+  animation: blink 1s steps(1) infinite;
+  color: var(--terminal);
+}
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.text-terminal {
+  color: var(--terminal);
+}
+.text-warning {
+  color: var(--warning);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanbeam::after,
+  .noise::before,
+  .flicker,
+  .glitch:hover::before,
+  .glitch:hover::after,
+  .cursor-blink::after {
+    animation: none;
+  }
+}
